@@ -23,8 +23,9 @@ jobs:
       - name: Siapkan project Flutter
         run: |
           flutter create --platforms=android --project-name kasirkita --org com.kelompok10 app
-          SRC=$(find . -name main.dart -not -path './app/*' | head -n 1)
-          echo "main.dart ditemukan di: $SRC"
+          SRC=$(find . -name main.dart -not -path './app/*' -printf '%s %p\n' | sort -rn | head -n 1 | cut -d' ' -f2-)
+          echo "main.dart terpilih: $SRC"
+          ls -l "$SRC"
           cp "$SRC" app/lib/main.dart
           rm -rf app/test
           cd app
