@@ -23,9 +23,12 @@ jobs:
       - name: Siapkan project Flutter
         run: |
           flutter create --platforms=android --project-name kasirkita --org com.kelompok10 app
-          SRC=$(find . -name main.dart -not -path './app/*' -printf '%s %p\n' | sort -rn | head -n 1 | cut -d' ' -f2-)
-          echo "main.dart terpilih: $SRC"
-          ls -l "$SRC"
+          SRC=$(find . -name kasirkita_full.dart -not -path './app/*' | head -n 1)
+          if [ -z "$SRC" ]; then
+            echo "FILE kasirkita_full.dart TIDAK ADA DI REPO - upload dulu"
+            exit 1
+          fi
+          echo "Memakai: $SRC"
           cp "$SRC" app/lib/main.dart
           rm -rf app/test
           cd app
